@@ -1,5 +1,6 @@
 // Array que armazena todas as perguntas do Quiz
 // Isso facilita a manutenção: para adicionar novas perguntas, basta adicionar um objeto aqui
+// Todas as perguntas possuem exatamente 4 opções de resposta para garantir consistência visual.
 export const questions = [
   {
     id: 1,
@@ -9,8 +10,8 @@ export const questions = [
     opcoes: [
       { texto: 'Clico no link para resolver logo', pontuacao: 10 },
       { texto: 'Respondo o e-mail perguntando o que aconteceu', pontuacao: 5 },
-      { texto: 'Ignoro e acesso o app do meu banco para conferir', pontuacao: 0 },
-      { texto: 'Acesso pelo link mas não coloco minha senha', pontuacao: 8 }
+      { texto: 'Acesso pelo link mas não coloco minha senha', pontuacao: 8 },
+      { texto: 'Ignoro e acesso o app do meu banco para conferir', pontuacao: 0 }
     ],
     // Mensagem de alerta caso o usuário escolha uma resposta com pontuação alta (risco)
     nomeGolpe: 'Phishing Bancário',
@@ -24,8 +25,8 @@ export const questions = [
     opcoes: [
       { texto: 'Transfiro na hora, é meu amigo', pontuacao: 10 },
       { texto: 'Peço para mandar um áudio confirmando', pontuacao: 3 },
-      { texto: 'Ligo para o número antigo dele para confirmar', pontuacao: 0 },
-      { texto: 'Faço perguntas pessoais que só ele saberia', pontuacao: 1 }
+      { texto: 'Faço perguntas pessoais que só ele saberia', pontuacao: 1 },
+      { texto: 'Ligo para o número antigo dele para confirmar', pontuacao: 0 }
     ],
     nomeGolpe: 'Golpe do WhatsApp Clonado / Falso Perfil',
     oQueE: 'Ocorre quando um golpista cria um perfil falso no WhatsApp com a foto de um conhecido ou clona a conta, pedindo transferências via PIX sob a desculpa de uma emergência.',
@@ -38,6 +39,7 @@ export const questions = [
     opcoes: [
       { texto: 'Sim, em quase todos (é mais fácil lembrar)', pontuacao: 10 },
       { texto: 'Às vezes, nos sites menos importantes', pontuacao: 5 },
+      { texto: 'Uso variações da mesma senha com números', pontuacao: 7 },
       { texto: 'Não, uso um gerenciador de senhas', pontuacao: 0 }
     ],
     nomeGolpe: 'Reutilização de Senhas (Credential Stuffing)',
@@ -50,6 +52,7 @@ export const questions = [
     pergunta: 'Você vê um anúncio de um smartphone lançamento por 30% do preço original. A loja é desconhecida. Qual sua ação?',
     opcoes: [
       { texto: 'Compro imediatamente antes que acabe', pontuacao: 10 },
+      { texto: 'Compro, afinal tem desconto e frete grátis', pontuacao: 8 },
       { texto: 'Pesquiso no Reclame Aqui antes', pontuacao: 2 },
       { texto: 'Ignoro, parece bom demais para ser verdade', pontuacao: 0 }
     ],
@@ -64,6 +67,7 @@ export const questions = [
     opcoes: [
       { texto: 'Dou o acesso, preciso resolver isso', pontuacao: 10 },
       { texto: 'Pergunto como eles descobriram', pontuacao: 5 },
+      { texto: 'Peço o número para retornar a ligação depois', pontuacao: 4 },
       { texto: 'Desligo na hora, a Microsoft não liga para clientes assim', pontuacao: 0 }
     ],
     nomeGolpe: 'Golpe do Falso Suporte Técnico',
@@ -77,6 +81,7 @@ export const questions = [
     opcoes: [
       { texto: 'Clico imediatamente para ver o que é', pontuacao: 10 },
       { texto: 'Pergunto quem é antes de clicar', pontuacao: 5 },
+      { texto: 'Encaminho para um amigo ver primeiro', pontuacao: 7 },
       { texto: 'Bloqueio o contato e não clico', pontuacao: 0 }
     ],
     nomeGolpe: 'Golpe do Link Malicioso',
@@ -90,6 +95,7 @@ export const questions = [
     opcoes: [
       { texto: 'Conecto e acesso meu banco para pagar contas', pontuacao: 10 },
       { texto: 'Conecto, mas só olho redes sociais', pontuacao: 5 },
+      { texto: 'Conecto apenas para ver e-mails', pontuacao: 6 },
       { texto: 'Não conecto ou uso apenas com uma VPN ativada', pontuacao: 0 }
     ],
     nomeGolpe: 'Interceptação de Dados (Man-in-the-Middle)',
@@ -103,6 +109,7 @@ export const questions = [
     opcoes: [
       { texto: 'Preencho os dados, vai que eu ganho', pontuacao: 10 },
       { texto: 'Coloco dados falsos só para ver', pontuacao: 4 },
+      { texto: 'Sigo o perfil mas não forneço dados', pontuacao: 2 },
       { texto: 'Denuncio a página como spam ou fraude', pontuacao: 0 }
     ],
     nomeGolpe: 'Golpe do Falso Sorteio / Roubo de Identidade',
@@ -114,8 +121,9 @@ export const questions = [
     categoria: 'Atualizações',
     pergunta: 'Seu celular ou computador pede para instalar uma atualização de sistema. Como você procede?',
     opcoes: [
-      { texto: 'Ignoro sempre, ocupa muito espaço', pontuacao: 8 },
+      { texto: 'Ignoro sempre, ocupa muito espaço', pontuacao: 10 },
       { texto: 'Instalo apenas quando começa a travar', pontuacao: 5 },
+      { texto: 'Adio por semanas até aparecer de novo', pontuacao: 7 },
       { texto: 'Instalo o mais rápido possível', pontuacao: 0 }
     ],
     nomeGolpe: 'Exploração de Vulnerabilidades Conhecidas (Exploits)',
@@ -128,6 +136,7 @@ export const questions = [
     pergunta: 'Você utiliza Autenticação de Dois Fatores (2FA) nas suas contas principais (e-mail, redes sociais)?',
     opcoes: [
       { texto: 'Não, acho muito chato colocar código', pontuacao: 10 },
+      { texto: 'Nunca ouvi falar nisso', pontuacao: 8 },
       { texto: 'Só em algumas, como no WhatsApp', pontuacao: 4 },
       { texto: 'Sim, em todas as contas importantes', pontuacao: 0 }
     ],

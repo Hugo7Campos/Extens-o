@@ -1,13 +1,13 @@
 // Função que avalia o score total e retorna um perfil de risco com cores e mensagens
 export const calculateRisk = (scoreTotal) => {
-  if (scoreTotal <= 15) {
+  if (scoreTotal <= 30) {
     return {
       nivel: 'Baixo Risco',
       cor: 'text-green-400', // Classe CSS para cor do texto
       corBg: 'bg-green-400', // Classe CSS para cor de fundo
       mensagem: 'Você tem bons hábitos de segurança digital. Continue assim!'
     };
-  } else if (scoreTotal <= 30) {
+  } else if (scoreTotal <= 60) {
     return {
       nivel: 'Risco Médio',
       cor: 'text-yellow-400',

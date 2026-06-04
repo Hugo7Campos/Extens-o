@@ -1,9 +1,14 @@
 import React from 'react';
 
+/**
+ * Footer — Responsivo
+ * Rodapé simples exibido em todas as páginas.
+ * Padding adaptado para mobile.
+ */
 const Footer = () => {
   return (
-    <footer className="bg-cyber-card border-t border-cyber-border py-6 mt-12">
-      <div className="container mx-auto px-4 text-center">
+    <footer className="bg-cyber-card border-t border-cyber-border py-5 sm:py-6 mt-8 sm:mt-12">
+      <div className="container mx-auto px-4 sm:px-6 text-center">
         <p className="text-slate-400 text-sm">
           &copy; {new Date().getFullYear()} Defesa Digital. Plataforma de conscientização sobre golpes online.
         </p>

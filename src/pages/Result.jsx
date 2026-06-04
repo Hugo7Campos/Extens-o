@@ -13,8 +13,9 @@ import { motion } from 'framer-motion';
 import { AlertCircle, RefreshCw, Star } from 'lucide-react';
 
 /**
- * Página de Resultados
+ * Página de Resultados — Responsiva
  * Exibe a análise final baseada nas respostas do usuário e permite deixar feedback.
+ * Adapta-se a smartphones, tablets e desktops.
  */
 const Result = () => {
   const location = useLocation();
@@ -75,8 +76,8 @@ const Result = () => {
    */
   const handleSubmitFeedback = async () => {
     // Evita múltiplos envios simultâneos ou duplicados
-    if (hasSaved.current) return; 
-    
+    if (hasSaved.current) return;
+
     setIsSubmittingFeedback(true);
     setSaveError(null);
 
@@ -111,9 +112,9 @@ const Result = () => {
   if (!location.state) return null;
 
   return (
-    <div className="max-w-4xl mx-auto py-8 px-4 sm:px-6">
+    <div className="max-w-4xl mx-auto py-6 sm:py-8 px-0 w-full">
       {/* Título com animação suave e brilho */}
-      <h1 className="text-3xl md:text-4xl font-display font-bold text-center text-white mb-10 glow-text">
+      <h1 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-center text-white mb-6 sm:mb-10 glow-text leading-tight px-2">
         Seu Relatório de Segurança Digital
       </h1>
 
@@ -130,23 +131,23 @@ const Result = () => {
       {/* SEÇÃO DE DETALHAMENTO: Lista de Vulnerabilidades */}
       {vulnerabilidades.length > 0 && (
         <motion.div
-          className="mt-12 bg-cyber-dark border border-cyber-border rounded-xl p-6 md:p-8 shadow-2xl"
+          className="mt-8 sm:mt-12 bg-cyber-dark border border-cyber-border rounded-xl p-5 sm:p-6 md:p-8 shadow-2xl"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
         >
-          <div className="flex items-center gap-3 mb-6">
-            <AlertCircle className="w-8 h-8 text-cyber-alert" />
-            <h3 className="text-2xl font-display font-bold text-white">Pontos de Atenção</h3>
+          <div className="flex items-center gap-3 mb-5 sm:mb-6">
+            <AlertCircle className="w-6 h-6 sm:w-8 sm:h-8 text-cyber-alert flex-shrink-0" />
+            <h3 className="text-xl sm:text-2xl font-display font-bold text-white">Pontos de Atenção</h3>
           </div>
 
-          <div className="grid gap-6">
+          <div className="grid gap-4 sm:gap-6">
             {/* Mapeia cada vulnerabilidade encontrada para um card explicativo */}
             {vulnerabilidades.map((vuln, index) => (
-              <div key={index} className="bg-cyber-card p-5 rounded-lg border-l-4 border-cyber-alert flex flex-col gap-3 shadow-lg hover:border-l-primary-500 transition-all">
+              <div key={index} className="bg-cyber-card p-4 sm:p-5 rounded-lg border-l-4 border-cyber-alert flex flex-col gap-3 shadow-lg hover:border-l-primary-500 transition-all">
                 <div>
                   <span className="font-bold text-cyber-alert mb-1 uppercase text-[10px] tracking-widest">{vuln.categoria}</span>
-                  <h5 className="text-xl font-display font-bold text-white">{vuln.nomeGolpe}</h5>
+                  <h5 className="text-lg sm:text-xl font-display font-bold text-white">{vuln.nomeGolpe}</h5>
                 </div>
 
                 <div>
@@ -154,7 +155,7 @@ const Result = () => {
                   <p className="text-slate-300 text-sm leading-relaxed">{vuln.oQueE}</p>
                 </div>
 
-                <div className="bg-primary-900/20 p-4 rounded-lg border border-primary-500/20 mt-1">
+                <div className="bg-primary-900/20 p-3 sm:p-4 rounded-lg border border-primary-500/20 mt-1">
                   <h6 className="text-green-400 font-bold text-xs mb-1 uppercase tracking-tighter">Como se proteger:</h6>
                   <p className="text-slate-200 text-sm leading-relaxed italic">{vuln.recomendacao}</p>
                 </div>
@@ -167,42 +168,44 @@ const Result = () => {
       {/* MENSAGEM PARA USUÁRIOS SEGUROS */}
       {vulnerabilidades.length === 0 && (
         <motion.div
-          className="mt-12 bg-cyber-dark border border-cyber-border rounded-xl p-8 text-center shadow-2xl"
+          className="mt-8 sm:mt-12 bg-cyber-dark border border-cyber-border rounded-xl p-6 sm:p-8 text-center shadow-2xl"
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
         >
-          <h3 className="text-2xl font-display font-bold text-green-400 mb-2">Segurança em Dia! 🛡️</h3>
-          <p className="text-slate-300 leading-relaxed">Você demonstrou um comportamento exemplar. Nenhuma vulnerabilidade crítica foi detectada nas suas respostas para os cenários testados.</p>
+          <h3 className="text-xl sm:text-2xl font-display font-bold text-green-400 mb-2">Segurança em Dia! 🛡️</h3>
+          <p className="text-slate-300 leading-relaxed text-sm sm:text-base">
+            Você demonstrou um comportamento exemplar. Nenhuma vulnerabilidade crítica foi detectada nas suas respostas para os cenários testados.
+          </p>
         </motion.div>
       )}
 
       {/* SEÇÃO DE FEEDBACK E SALVAMENTO NO BANCO */}
       <motion.div
-        className="mt-12 bg-cyber-dark border border-cyber-border rounded-xl p-8 text-center max-w-2xl mx-auto shadow-2xl border-t-primary-500/30"
+        className="mt-8 sm:mt-12 bg-cyber-dark border border-cyber-border rounded-xl p-5 sm:p-8 text-center max-w-2xl mx-auto shadow-2xl border-t-primary-500/30"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5 }}
       >
-        <h3 className="text-xl font-bold text-white mb-2 font-display">Avalie sua Experiência</h3>
-        <p className="text-slate-400 text-sm mb-6 leading-relaxed">
+        <h3 className="text-lg sm:text-xl font-bold text-white mb-2 font-display">Avalie sua Experiência</h3>
+        <p className="text-slate-400 text-sm mb-5 sm:mb-6 leading-relaxed">
           Sua avaliação ajuda a melhorar este projeto de extensão. Ao clicar em enviar, seus resultados serão salvos anonimamente em nosso banco de dados.
         </p>
 
         {!isRated ? (
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-4 sm:gap-5">
             {/* Estrelas Interativas */}
-            <div className="flex justify-center gap-2">
+            <div className="flex justify-center gap-2 sm:gap-3">
               {[1, 2, 3, 4, 5].map((star) => (
                 <button
                   key={star}
                   type="button"
-                  className="focus:outline-none transition-transform hover:scale-125"
+                  className="focus:outline-none transition-transform hover:scale-125 active:scale-110 min-w-[44px] min-h-[44px] flex items-center justify-center"
                   onMouseEnter={() => setHoverRating(star)}
                   onMouseLeave={() => setHoverRating(0)}
                   onClick={() => setRating(star)}
                 >
                   <Star
-                    className={`w-10 h-10 transition-all duration-300 ${
+                    className={`w-8 h-8 sm:w-10 sm:h-10 transition-all duration-300 ${
                       (hoverRating || rating) >= star
                         ? 'fill-yellow-400 text-yellow-400 drop-shadow-[0_0_8px_rgba(250,204,21,0.5)]'
                         : 'text-slate-700'
@@ -217,14 +220,14 @@ const Result = () => {
               value={comentario}
               onChange={(e) => setComentario(e.target.value)}
               placeholder="Deixe um comentário ou sugestão... (opcional)"
-              className="w-full bg-slate-900 border border-slate-700 rounded-xl p-4 text-slate-300 focus:outline-none focus:border-primary-500 min-h-[100px] resize-none transition-all placeholder:text-slate-600"
+              className="w-full bg-slate-900 border border-slate-700 rounded-xl p-4 text-slate-300 text-base focus:outline-none focus:border-primary-500 min-h-[100px] resize-none transition-all placeholder:text-slate-600"
             />
 
             {/* Botão de Envio Principal */}
             <button
               onClick={handleSubmitFeedback}
               disabled={isSubmittingFeedback}
-              className="bg-primary-600 hover:bg-primary-500 disabled:bg-slate-800 disabled:text-slate-600 disabled:cursor-not-allowed text-white font-bold py-4 px-8 rounded-xl transition-all duration-300 transform active:scale-95 shadow-lg shadow-primary-900/20"
+              className="bg-primary-600 hover:bg-primary-500 disabled:bg-slate-800 disabled:text-slate-600 disabled:cursor-not-allowed text-white font-bold py-4 px-8 rounded-xl transition-all duration-300 transform active:scale-95 shadow-lg shadow-primary-900/20 min-h-[52px] text-base"
             >
               {isSubmittingFeedback ? (
                 <span className="flex items-center justify-center gap-2">
@@ -251,10 +254,10 @@ const Result = () => {
       </motion.div>
 
       {/* Botões de Ação Final */}
-      <div className="mt-12 flex flex-col sm:flex-row gap-4 justify-center">
+      <div className="mt-8 sm:mt-12 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
         <Link
           to="/"
-          className="flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-cyber-card border border-cyber-border text-slate-300 hover:text-white hover:border-primary-500 transition-all duration-300"
+          className="flex items-center justify-center gap-2 px-6 sm:px-8 py-4 rounded-xl bg-cyber-card border border-cyber-border text-slate-300 hover:text-white hover:border-primary-500 transition-all duration-300 min-h-[52px] text-base font-medium"
         >
           <RefreshCw className="w-5 h-5" />
           Fazer um Novo Teste

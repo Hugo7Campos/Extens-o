@@ -16,6 +16,7 @@ import Footer from './components/Footer';
 /**
  * Componente principal App
  * Aqui definimos a estrutura base do site e todas as rotas (páginas) disponíveis.
+ * Layout responsivo: se adapta a smartphones, tablets e desktops.
  */
 function App() {
   return (
@@ -24,26 +25,26 @@ function App() {
       <div className="flex flex-col min-h-screen">
         {/* O Header (cabeçalho) fica no topo de todas as páginas */}
         <Header />
-        
+
         {/* O elemento <main> contém o conteúdo principal que muda conforme a rota */}
         {/* flex-grow garante que o conteúdo ocupe o espaço disponível, empurrando o footer para baixo */}
-        <main className="flex-grow container mx-auto px-4 py-8">
+        <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 w-full">
           {/* O Routes define qual componente será exibido dependendo do caminho na URL */}
           <Routes>
             {/* Rota da Página Inicial */}
-            <Route path="/" element={<Home />} />           
-            
+            <Route path="/" element={<Home />} />
+
             {/* Rota do Quiz/Formulário de avaliação */}
-            <Route path="/quiz" element={<Quiz />} />       
-            
+            <Route path="/quiz" element={<Quiz />} />
+
             {/* Rota dos Resultados após finalizar o quiz */}
-            <Route path="/result" element={<Result />} />   
-            
-            {/* Rota do Painel Administrativo - Alterada para /extensao conforme solicitado */}
-            <Route path="/extensao" element={<Dashboard />} /> 
+            <Route path="/result" element={<Result />} />
+
+            {/* Rota do Painel Administrativo */}
+            <Route path="/extensao" element={<Dashboard />} />
           </Routes>
         </main>
-        
+
         {/* O Footer (rodapé) fica na parte inferior de todas as páginas */}
         <Footer />
       </div>
@@ -52,4 +53,3 @@ function App() {
 }
 
 export default App;
-

@@ -5,15 +5,37 @@
 @tailwind utilities;
 
 @layer base {
+  /* Impede rolagem horizontal em qualquer tela */
+  html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
   body {
     @apply bg-cyber-dark text-slate-200 font-sans;
+    /* font-size base 16px evita zoom automático no iOS ao focar inputs */
+    font-size: 16px;
   }
-  
+
   h1, h2, h3, h4, h5, h6 {
     @apply font-display;
   }
+
+  /* Garante que inputs/textareas nunca causem zoom no iOS (min 16px) */
+  input, textarea, select {
+    font-size: 16px;
+  }
+
+  /* Remove estilos padrão que podem causar overflow */
+  img, video, iframe {
+    max-width: 100%;
+    height: auto;
+  }
 }
 
+/* ===================================================
+   UTILITÁRIOS DE GLOW (identidade visual)
+   =================================================== */
 .glow-text {
   text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
 }
@@ -25,4 +47,48 @@
 .glow-border {
   border-color: rgba(0, 240, 255, 0.5);
   box-shadow: inset 0 0 10px rgba(0, 240, 255, 0.2), 0 0 10px rgba(0, 240, 255, 0.2);
+}
+
+/* ===================================================
+   RESPONSIVIDADE — MEDIA QUERIES COMPLEMENTARES
+   (Os breakpoints do Tailwind cobrem a maioria dos casos;
+    estas queries refinam comportamentos específicos)
+   =================================================== */
+
+/* Smartphones pequenos (< 360px) */
+@media (max-width: 359px) {
+  h1 {
+    font-size: 1.6rem;
+    line-height: 1.2;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+
+  .container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
+/* Smartphones (< 640px) */
+@media (max-width: 639px) {
+  /* Garante que o botão de ação tenha área de toque mínima de 48px (WCAG) */
+  button, a[role="button"], [class*="rounded"][class*="py-"] {
+    min-height: 44px;
+  }
+
+  /* Cards de vulnerabilidade: remove padding excessivo */
+  .bg-cyber-card {
+    padding: 1rem;
+  }
+}
+
+/* Tablets (640px – 1023px) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  /* Aumenta levemente o container para aproveitar o espaço */
+  .container {
+    max-width: 100%;
+  }
 }
