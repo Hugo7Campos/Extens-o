@@ -12,6 +12,9 @@ const Footer = () => {
         <p className="text-slate-400 text-sm">
           &copy; {new Date().getFullYear()} Defesa Digital. Plataforma de conscientização sobre golpes online.
         </p>
+        <p className="text-slate-300 text-sm mt-1 font-medium">
+          Trabalho criado por Hugo Gabriel Souza Campos
+        </p>
         <p className="text-slate-500 text-xs mt-2">
           Não solicitamos dados bancários nem senhas em nenhum momento.
         </p>
